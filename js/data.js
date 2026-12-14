@@ -40,6 +40,9 @@ const STAT_LABELS = {
  */
 function formatNumber(id) {
   // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatNumber ».
+  // * Récupération de l'ID du Pokémon et conversion en chaîne de caractères
+  const formatNumber = "000" + id.toString();
+  return formatNumber.slice(-3);
 }
 
 /**
@@ -62,6 +65,8 @@ function formatNumber(id) {
  */
 function getFrenchName(names) {
   // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getFrenchName ».
+  // * Recherche du nom français dans le tableau names
+  return names[1].name;
 }
 
 /**
@@ -87,6 +92,8 @@ function getFrenchName(names) {
  */
 function getImage(sprites) {
   // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getImage ».
+  // * Récupération de l'adresse de l'illustration 
+  return sprites.other["official-artwork"].front_default;
 }
 
 // ---------- ★★ Une fonction par champ, puis l'assemblage ----------
@@ -107,6 +114,9 @@ function getImage(sprites) {
  */
 function formatHeight(decimeters) {
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatHeight et formatWeight ».
+  // * On convertie la taille en m plutot qu'en cm
+  const heightMeters = (decimeters / 10).toLocaleString('fr-FR', { minimumFractionDigits: 1 }) + " m";
+  return heightMeters;
 }
 
 /**
@@ -125,6 +135,9 @@ function formatHeight(decimeters) {
  */
 function formatWeight(hectograms) {
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatHeight et formatWeight ».
+  // * On convertie le poids en kg plutot qu'en hg
+  const weightKg = (hectograms / 10).toLocaleString('fr-FR', { minimumFractionDigits: 1 }) + " kg";
+  return weightKg;
 }
 
 /**
@@ -153,6 +166,7 @@ function formatWeight(hectograms) {
  */
 function getDescription(descriptions) {
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getDescription ».
+  return descriptions;
 }
 
 /**
