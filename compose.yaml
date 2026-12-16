@@ -11,8 +11,12 @@ services:
     volumes:
       - db-data:/var/lib/mysql
       - ./database:/docker-entrypoint-initdb.d:ro
- 
-  # TODO ★ step 9 « L'application en compose » : … (le TODO de cet après-midi, laisse-le)
- 
+  phpmyadmin:
+    image: phpmyadmin:5
+    environment:
+      PMA_HOST: db
+    ports:
+      - "8081:80"
+
 volumes:
   db-data:
