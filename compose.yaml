@@ -17,6 +17,13 @@ services:
       PMA_HOST: db
     ports:
       - "8081:80"
+  app:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db
+      DB_PASSWORD: pokedex
 
 volumes:
   db-data:
