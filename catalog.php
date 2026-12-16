@@ -12,6 +12,7 @@ $pokemons = findAllPokemons(getDb());
 require __DIR__ . '/partials/header.php';
 ?>
 <p class="status"><?= count($pokemons) ?> Pokémon</p>
+<p class="status"><?= count($pokemons) ?> Pokémon</p>
 <ul class="grid">
   <?php foreach ($pokemons as $pokemon): ?>
     <li>
